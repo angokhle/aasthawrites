@@ -1,6 +1,6 @@
 (() => {
   const items = Array.isArray(window.WORK) ? window.WORK : (typeof WORK !== 'undefined' ? WORK : []);
-  const categories = ['All','Reel scripts','Billboards','Social media','Editorial','Poetry'];
+  const categories = ['All','Reel scripts','Billboards','Social media'];
   const DISPLAY = {'Reel scripts':'Reel Scripts','Social media':'Social'};
   const showNames = (name) => DISPLAY[name] || name;
   const asset = 'assets/';
@@ -19,14 +19,14 @@
   function card(item){return `<article class="work-card">${visual(item)}<div class="card-content"><span class="card-type">${e(showNames(item.type).toUpperCase())} · ${e(item.client.toUpperCase())}</span><h3>${e(item.title)}</h3><p>${e(item.brief)}</p><button type="button" data-project="${e(item.id)}">Explore project <span>↗</span></button></div></article>`}
   function renderFilters(){filters.innerHTML=categories.map(c=>`<button type="button" data-filter="${e(c)}" class="${c===filter?'active':''}" aria-pressed="${c===filter}">${e(showNames(c))}</button>`).join('')}
   function render(){
-    renderFilters();const matched=filter==='All'?items:items.filter(x=>x.type===filter);
+    renderFilters();const gridItems=items.filter(x=>categories.includes(x.type));const matched=filter==='All'?gridItems:gridItems.filter(x=>x.type===filter);
     grid.innerHTML=matched.slice(0,limit).map(card).join('');
     const more=document.getElementById('loadMore');more.hidden=matched.length<=limit;more.textContent='Show more work ↗';
     if(!matched.length)grid.innerHTML='<p>No items in this category yet.</p>';
   }
   function renderEditorial(){
     const list=document.getElementById('editorialList');if(!list)return;
-    list.innerHTML=items.filter(x=>x.type==='Editorial').map(x=>`<article class="editorial-row"><div class="editorial-meta"><span>${e(x.label.toUpperCase())}</span><b>${e(x.client)}</b></div><div class="editorial-body"><h3>${e(x.title)}</h3><p>${e(x.excerpt||x.teaser)}</p></div>${x.link?`<a class="editorial-link" href="${e(x.link)}" target="_blank" rel="noopener noreferrer">${e(x.linkLabel||'Read the article')} <span>↗</span></a>`:''}</article>`).join('');
+    list.innerHTML=items.filter(x=>x.type==='Editorial').map(x=>`<article class="editorial-row"><div class="editorial-meta"><span>${e(x.label.toUpperCase())}</span><b>${e(x.client)}</b>${x.image?`<img class="editorial-thumb" src="${asset+e(x.image)}" alt="Illustration for ${e(x.client)}" loading="lazy"${x.pos?` style="object-position:${e(x.pos)}"`:''}>`:`<div class="editorial-thumb tile">${e((x.teaser||x.title).replaceAll('“','').replaceAll('”',''))}</div>`}</div><div class="editorial-body"><h3>${e(x.title)}</h3><p>${e(x.excerpt||x.teaser)}</p></div><button type="button" class="editorial-link" data-project="${e(x.id)}">Read the article <span>↗</span></button></article>`).join('');
   }
   function chooseFilter(value,scroll=true){filter=categories.includes(value)?value:'All';limit=6;render();if(scroll)document.querySelector('#work')?.scrollIntoView({behavior:'smooth',block:'start'});}
   filters.addEventListener('click',ev=>{const btn=ev.target.closest('[data-filter]');if(btn) chooseFilter(btn.dataset.filter,false)});
@@ -42,8 +42,9 @@
     const lines=t=>String(t).split('\n').map(l=>`<span>${e(l)}</span>`).join('');
     const script=w.script?`<div class="modal-script"><h3>THE SCRIPT</h3>${w.script.note?`<p class="script-intro">${e(w.script.note)}</p>`:''}<div class="script-table cols-${w.script.cols.length}"><div class="script-head">${w.script.cols.map(c=>`<span>${e(c)}</span>`).join('')}</div>${w.script.rows.map(r=>`<div class="script-row">${r.map((c,i)=>i===0?`<b>${e(c)}</b>`:`<p${c?'':' class="empty"'} data-label="${e(w.script.cols[i])}">${lines(c)}</p>`).join('')}</div>`).join('')}</div></div>`:'';
     const poem=w.poem?`<div class="modal-poem${w.poem.prose?' prose':''}"><h3>${w.poem.prose?'THE PIECE':'THE POEM'}</h3>${w.poem.note?`<p class="poem-intro">${e(w.poem.note)}</p>`:''}${w.poem.stanzas.map(st=>`<p class="stanza">${st.map(l=>e(l)).join('<br>')}</p>`).join('')}</div>`:'';
-    const links=(w.script||w.poem)?'':`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:`<a href="#editorial" data-close-modal>Read the editorial articles ↗</a>`}</div>`;
-    inner.innerHTML=`<span class="modal-kicker">${e(showNames(w.type).toUpperCase())} / SELECTED PORTFOLIO</span><h2 id="modalTitle">${e(w.title)}</h2><p class="modal-client">${e(w.client)} · ${e(w.label)}</p>${photo}${note}<div class="modal-brief"><h3>THE BRIEF</h3><p>${e(w.brief)}</p></div>${script}${poem}${links}`;
+    const article=w.article?`<div class="modal-article"><h3>THE ARTICLE</h3>${w.article.map(t=>`<p>${e(t)}</p>`).join('')}</div>`:'';
+    const links=(w.script||w.poem||w.article)?'':`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:`<a href="#editorial" data-close-modal>Read the editorial articles ↗</a>`}</div>`;
+    inner.innerHTML=`<span class="modal-kicker">${e(showNames(w.type).toUpperCase())} / SELECTED PORTFOLIO</span><h2 id="modalTitle">${e(w.title)}</h2><p class="modal-client">${e(w.client)} · ${e(w.label)}</p>${photo}${note}<div class="modal-brief"><h3>THE BRIEF</h3><p>${e(w.brief)}</p></div>${script}${poem}${article}${links}`;
     modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modalClose.focus();
   }
   function closeModal(){modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');previousFocus?.focus()}
