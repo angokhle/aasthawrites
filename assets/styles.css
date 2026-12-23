@@ -139,4 +139,23 @@
 @media(min-width:841px){.about-photo{aspect-ratio:1/1.1}}
 @media(max-width:620px){.footer-brand{order:1}.footer-linkedin{order:2;margin-left:auto}.footer p{order:3;width:100%;margin:0}.footer>div{order:4;gap:10px 12px}.footer>div a{font-size:14.5px}}
 @media(max-width:620px){.modal-kicker{display:block;max-width:calc(100% - 64px);font-size:13.5px;letter-spacing:.1em;line-height:1.5}}
+/* round 1b: one divider at most between sections, tighter vertical rhythm */
+.section-heading{border-top:0;padding-top:0;margin-bottom:24px}
+.featured,.writing-section{padding-top:0}
+.featured .section-heading,.writing-section .section-heading{border-top:1px solid var(--line);padding-top:22px}
+.work-section,.editorial-section,.about-section{padding-top:40px}
+.featured,.work-section,.editorial-section,.writing-section,.about-section{padding-bottom:40px}
+.intro-band{border-bottom:0;padding:28px 0 36px}
+.editorial-list{border-top:0}
+.editorial-row:last-child{border-bottom:0}
+.writing-bottom{border-bottom:0;padding:26px 0 0}
+.editorial-section h2{margin:12px 0 22px}
+.closing-cta{padding:60px 30px 56px}
+@media(max-width:620px){
+  .work-section,.editorial-section,.about-section{padding-top:30px}
+  .featured,.work-section,.editorial-section,.writing-section,.about-section{padding-bottom:30px}
+  .featured .section-heading,.writing-section .section-heading{padding-top:18px}
+  .intro-band{padding:22px 0 28px}
+  .closing-cta{padding:44px 22px 40px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
