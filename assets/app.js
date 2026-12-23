@@ -39,13 +39,13 @@
     previousFocus=document.activeElement;
     const photo=w.image?`<img class="modal-image${w.cover?' cover':''}" src="${asset+e(w.image)}" alt="Portfolio visual from ${e(w.client)}"${w.pos?` style="object-position:${e(w.pos)}"`:''}>`:`<div class="modal-typography">${e(w.teaser||w.title)}</div>`;
     const note=w.note?`<p class="modal-note">NOTE: ${e(w.note)}</p>`:'';
-    const links=`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:''}${w.page?`<a class="secondary" href="Aastha%20portfolio.pdf#page=${Number(w.page)}" target="_blank" rel="noopener noreferrer">Read in original portfolio · p. ${Number(w.page)} ↗</a>`:''}</div>`;
+    const links=`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:`<a href="#editorial" data-close-modal>Read the editorial articles ↗</a>`}</div>`;
     inner.innerHTML=`<span class="modal-kicker">${e(showNames(w.type).toUpperCase())} / SELECTED PORTFOLIO</span><h2 id="modalTitle">${e(w.title)}</h2><p class="modal-client">${e(w.client)} · ${e(w.label)}</p>${photo}${note}<div class="modal-brief"><h3>THE BRIEF</h3><p>${e(w.brief)}</p></div>${links}`;
     modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modalClose.focus();
   }
   function closeModal(){modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');previousFocus?.focus()}
   document.body.addEventListener('click',ev=>{const btn=ev.target.closest('[data-project]');if(btn){ev.preventDefault();openModal(btn.dataset.project)}});
-  document.querySelectorAll('[data-close-modal]').forEach(el=>el.addEventListener('click',closeModal));modalClose?.addEventListener('click',closeModal);
+  document.addEventListener('click',ev=>{if(ev.target.closest('[data-close-modal]'))closeModal()});modalClose?.addEventListener('click',closeModal);
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape' && !modal.hidden)closeModal();if(ev.key==='Tab'&&!modal.hidden){const links=[...modal.querySelectorAll('a[href],button:not([disabled])')];const first=links[0],last=links[links.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}}});
   const menuBtn=document.getElementById('menuToggle');const menu=document.getElementById('mobileMenu');menuBtn?.addEventListener('click',()=>{let open=menu.hidden;menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')});
   menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;menuBtn.setAttribute('aria-expanded','false')}));

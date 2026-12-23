@@ -11,14 +11,13 @@ WHAT IS INCLUDED
 - contact.html : intentional contact-page placeholder (to be designed later)
 - assets/styles.css : responsive website styling
 - assets/app.js : filtering, mobile navigation, project dialogs
-- Aastha portfolio.pdf : full portfolio, linked from every project dialog
 - assets/work-data.js : curated work samples (reel scripts, billboards, social, editorial, poetry)
 - assets/*.webp : decorative images based on the selected visual mockup and project images supplied by the writer
 
 FUNCTIONALITY
 - Filter work by Reel scripts / Billboards / Social / Editorial / Poetry
 - Show More loads six additional portfolio cards per click
-- Open each card to see the project brief and a link to the matching page of the portfolio PDF
+- Open each card to see the project brief and a link to the full article or the Editorial section
 - Published reel and article links open externally
 - Responsive mobile hamburger navigation
 - On-page navigation for Work, Editorial, Writing and About
