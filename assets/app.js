@@ -39,7 +39,7 @@
     previousFocus=document.activeElement;
     const photo=w.image?`<img class="modal-image${w.cover?' cover':''}" src="${asset+e(w.image)}" alt="Portfolio visual from ${e(w.client)}"${w.pos?` style="object-position:${e(w.pos)}"`:''}>`:`<div class="modal-typography">${e(w.teaser||w.title)}</div>`;
     const note=w.note?`<p class="modal-note">NOTE: ${e(w.note)}</p>`:'';
-    const links=w.link?`<div class="modal-links"><a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a></div>`:'';
+    const links=`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:''}${w.page?`<a class="secondary" href="Aastha%20portfolio.pdf#page=${Number(w.page)}" target="_blank" rel="noopener noreferrer">Read in original portfolio · p. ${Number(w.page)} ↗</a>`:''}</div>`;
     inner.innerHTML=`<span class="modal-kicker">${e(showNames(w.type).toUpperCase())} / SELECTED PORTFOLIO</span><h2 id="modalTitle">${e(w.title)}</h2><p class="modal-client">${e(w.client)} · ${e(w.label)}</p>${photo}${note}<div class="modal-brief"><h3>THE BRIEF</h3><p>${e(w.brief)}</p></div>${links}`;
     modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modalClose.focus();
   }
