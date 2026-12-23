@@ -11,22 +11,21 @@ WHAT IS INCLUDED
 - contact.html : intentional contact-page placeholder (to be designed later)
 - assets/styles.css : responsive website styling
 - assets/app.js : filtering, mobile navigation, project dialogs
-- assets/work-data.js : 26 curated work samples from Aastha's portfolio
-- assets/*.webp : decorative images based on the selected visual mockup and real project images extracted from the user's portfolio
-- Aastha portfolio.pdf : original 30-page portfolio, linked from every project dialog
+- assets/work-data.js : curated work samples (reel scripts, billboards, social, editorial, poetry)
+- assets/*.webp : decorative images based on the selected visual mockup and project images supplied by the writer
 
 FUNCTIONALITY
-- Filter work by Reel scripts / Billboards / Social / Long-form / Spec work / Poetry
+- Filter work by Reel scripts / Billboards / Social / Editorial / Poetry
 - Show More loads six additional portfolio cards per click
-- Open each card to see the brief, excerpts and source PDF page
-- Published reel and article links (where present in original PDF) open externally
+- Open each card to see the project brief
+- Published reel and article links open externally
 - Responsive mobile hamburger navigation
-- On-page navigation for Work, Writing and About
+- On-page navigation for Work, Editorial, Writing and About
 - Contact is provisioned but does not have a submission form yet
 
 DESIGN NOTES
 - Decorative homepage photography comes from the reference visual provided.
-- Portfolio case art comes from the supplied PDF (where images exist).
+- To add artwork to a card, drop the image in assets/ and set its `image` field in work-data.js.
 - The homepage is a prototype; publication-quality photos may be licensed or replaced prior to launch.
 - No fabricated campaign performance statistics have been added.
 - External published links require internet and may be subject to permissions.
