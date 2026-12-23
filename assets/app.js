@@ -39,8 +39,10 @@
     previousFocus=document.activeElement;
     const photo=w.image?`<img class="modal-image${w.cover?' cover':''}" src="${asset+e(w.image)}" alt="Portfolio visual from ${e(w.client)}"${w.pos?` style="object-position:${e(w.pos)}"`:''}>`:`<div class="modal-typography">${e(w.teaser||w.title)}</div>`;
     const note=w.note?`<p class="modal-note">NOTE: ${e(w.note)}</p>`:'';
-    const links=`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:`<a href="#editorial" data-close-modal>Read the editorial articles ↗</a>`}</div>`;
-    inner.innerHTML=`<span class="modal-kicker">${e(showNames(w.type).toUpperCase())} / SELECTED PORTFOLIO</span><h2 id="modalTitle">${e(w.title)}</h2><p class="modal-client">${e(w.client)} · ${e(w.label)}</p>${photo}${note}<div class="modal-brief"><h3>THE BRIEF</h3><p>${e(w.brief)}</p></div>${links}`;
+    const lines=t=>String(t).split('\n').map(l=>`<span>${e(l)}</span>`).join('');
+    const script=w.script?`<div class="modal-script"><h3>THE SCRIPT</h3>${w.script.note?`<p class="script-intro">${e(w.script.note)}</p>`:''}<div class="script-table cols-${w.script.cols.length}"><div class="script-head">${w.script.cols.map(c=>`<span>${e(c)}</span>`).join('')}</div>${w.script.rows.map(r=>`<div class="script-row">${r.map((c,i)=>i===0?`<b>${e(c)}</b>`:`<p${c?'':' class="empty"'} data-label="${e(w.script.cols[i])}">${lines(c)}</p>`).join('')}</div>`).join('')}</div></div>`:'';
+    const links=w.script?'':`<div class="modal-links">${w.link?`<a href="${e(w.link)}" target="_blank" rel="noopener noreferrer">${e(w.linkLabel||'View published work')} ↗</a>`:`<a href="#editorial" data-close-modal>Read the editorial articles ↗</a>`}</div>`;
+    inner.innerHTML=`<span class="modal-kicker">${e(showNames(w.type).toUpperCase())} / SELECTED PORTFOLIO</span><h2 id="modalTitle">${e(w.title)}</h2><p class="modal-client">${e(w.client)} · ${e(w.label)}</p>${photo}${note}<div class="modal-brief"><h3>THE BRIEF</h3><p>${e(w.brief)}</p></div>${script}${links}`;
     modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modalClose.focus();
   }
   function closeModal(){modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');previousFocus?.focus()}
