@@ -32,4 +32,23 @@
 @media(max-width:1200px){.editorial-section{padding-left:54px;padding-right:54px}}
 @media(max-width:840px){.feature-copy h2{font-size:44px}.editorial-row{grid-template-columns:1fr;gap:16px}.editorial-link{align-self:start}.about-photo{max-width:420px}}
 @media(max-width:620px){.editorial-section{padding:60px 21px}.editorial-section h2,.about-heading{font-size:44px}.feature-copy h2{font-size:36px}.feature-figure .feature-visual{min-height:380px}.feature-quote blockquote{font-size:16px;margin:18px 0}.editorial-body p{font-size:18px}.about-text h3{font-size:34px}.modal-brief p{font-size:17px}.modal-image.cover{height:320px}}
+/* whitespace pass */
+.hero{height:auto;min-height:640px;padding-bottom:64px}
+.hero-copy p{margin-bottom:34px}
+@media(max-width:840px){.hero{height:auto;min-height:640px}}
+@media(max-width:620px){.hero{height:auto;min-height:640px;padding-bottom:56px}}
+@media(min-width:841px){
+  .feature-layout{align-items:center}
+  .feature-figure .feature-visual{min-height:0}
+  .feature-figure .leaf-image{aspect-ratio:5/4}
+  .feature-figure .leaf-image img{object-position:50% 56%}
+}
+.card-media.poster img{object-fit:cover;object-position:50% 0}
+.writing-panels .poem-panel{min-height:0}
+.writing-panels .poem-rule{margin:44px 0 30px}
+.about-layout{grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(40px,6vw,84px);justify-content:start;align-items:center}
+.about-photo{max-width:500px}
+.about-text{max-width:660px}
+@media(max-width:840px){.about-layout{grid-template-columns:1fr;gap:32px}.about-photo{max-width:420px}}
+@media(max-width:620px){.writing-panels .poem-panel{min-height:0}.writing-panels .poem-rule{margin:36px 0 26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}

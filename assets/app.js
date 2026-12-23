@@ -21,6 +21,7 @@
   function render(){
     renderFilters();const gridItems=items.filter(x=>categories.includes(x.type));const matched=filter==='All'?gridItems:gridItems.filter(x=>x.type===filter);
     grid.innerHTML=matched.slice(0,limit).map(card).join('');
+    grid.querySelectorAll('.card-media img').forEach(img=>{const f=()=>{if(img.naturalHeight>img.naturalWidth*1.1)img.parentNode.classList.add('poster')};img.complete?f():img.addEventListener('load',f,{once:true})});
     const more=document.getElementById('loadMore');more.hidden=matched.length<=limit;more.textContent='Show more work ↗';
     if(!matched.length)grid.innerHTML='<p>No items in this category yet.</p>';
   }
