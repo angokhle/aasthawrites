@@ -26,7 +26,10 @@
   }
   function renderEditorial(){
     const list=document.getElementById('editorialList');if(!list)return;
-    list.innerHTML=items.filter(x=>x.type==='Editorial').map(x=>`<article class="editorial-row"><div class="editorial-meta"><span>${e(x.label.toUpperCase())}</span><b>${e(x.client)}</b>${x.image?`<img class="editorial-thumb" src="${asset+e(x.image)}" alt="Illustration for ${e(x.client)}" loading="lazy"${x.pos?` style="object-position:${e(x.pos)}"`:''}>`:`<div class="editorial-thumb tile">${e((x.teaser||x.title).replaceAll('“','').replaceAll('”',''))}</div>`}</div><div class="editorial-body"><h3>${e(x.title)}</h3><p>${e(x.excerpt||x.teaser)}</p></div><button type="button" class="editorial-link" data-project="${e(x.id)}">Read the article <span>↗</span></button></article>`).join('');
+    list.innerHTML=items.filter(x=>x.type==='Editorial').map(x=>{
+      const thumb=x.image?`<img class="editorial-thumb" src="${asset+e(x.image)}" alt="Illustration for ${e(x.client)}" loading="lazy"${x.pos?` style="object-position:${e(x.pos)}"`:''}>`:`<div class="editorial-thumb tile">${e((x.teaser||x.title).replaceAll('“','').replaceAll('”',''))}</div>`;
+      return `<article class="editorial-row">${thumb}<div class="editorial-body"><div class="editorial-meta"><span>${e(x.label.toUpperCase())}</span><b>${e(x.client)}</b></div><h3>${e(x.title)}</h3><p>${e(x.excerpt||x.teaser)}</p></div><button type="button" class="editorial-link" data-project="${e(x.id)}">Read the article <span>↗</span></button></article>`;
+    }).join('');
   }
   function chooseFilter(value,scroll=true){filter=categories.includes(value)?value:'All';limit=6;render();if(scroll)document.querySelector('#work')?.scrollIntoView({behavior:'smooth',block:'start'});}
   filters.addEventListener('click',ev=>{const btn=ev.target.closest('[data-filter]');if(btn) chooseFilter(btn.dataset.filter,false)});
